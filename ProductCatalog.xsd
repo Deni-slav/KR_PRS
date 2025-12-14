@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="http://example.com/productcatalog"
+           xmlns:pc="http://example.com/productcatalog"
+           elementFormDefault="qualified">
+
+  <!-- Каталог с продукти -->
+  <xs:element name="ProductCatalog">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="CatalogInfo" type="pc:CatalogInfoType"/>
+        <xs:element name="Products">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Product" type="pc:ProductType" minOccurs="1" maxOccurs="unbounded"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+      <xs:attribute name="version" type="xs:string" use="required"/>
+    </xs:complexType>
+  </xs:element>
+
+  <!-- Тип за информация за каталога -->
+  <xs:complexType name="CatalogInfoType">
+    <xs:sequence>
+      <xs:element name="Name" type="xs:string"/>
+      <xs:element name="CreatedDate" type="xs:date"/>
+      <xs:element name="LastUpdated" type="xs:dateTime"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- Основен тип за продукт -->
+  <xs:complexType name="ProductType">
+    <xs:sequence>
+      <xs:element name="SKU" type="pc:SKUType"/>
+      <xs:element name="Name">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:minLength value="3"/>
+            <xs:maxLength value="100"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="Description" type="xs:string" minOccurs="0"/>
+      <xs:element name="Category" type="pc:CategoryType"/>
+      <xs:element name="Price" type="pc:PriceType"/>
+      <xs:element name="Stock" type="pc:StockType"/>
+      <xs:element name="Attributes" type="pc:AttributesType" minOccurs="0"/>
+      <xs:element name="Tags" minOccurs="0">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="Tag" type="xs:string" minOccurs="0" maxOccurs="10"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+    <xs:attribute name="active" type="xs:boolean" default="true"/>
+  </xs:complexType>
+
+  <!-- SKU тип с pattern ограничение -->
+  <xs:simpleType name="SKUType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[A-Z]{2,3}-[0-9]{4,6}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Категория като enumeration -->
+  <xs:simpleType name="CategoryType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Electronics"/>
+      <xs:enumeration value="Clothing"/>
+      <xs:enumeration value="Books"/>
+      <xs:enumeration value="Home"/>
+      <xs:enumeration value="Sports"/>
+      <xs:enumeration value="Food"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Комплексен тип за цена -->
+  <xs:complexType name="PriceType">
+    <xs:simpleContent>
+      <xs:extension base="pc:PositiveDecimalType">
+        <xs:attribute name="currency" type="pc:CurrencyType" default="BGN"/>
+        <xs:attribute name="discount" type="pc:PercentType" use="optional"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+
+  <!-- Положително десетично число -->
+  <xs:simpleType name="PositiveDecimalType">
+    <xs:restriction base="xs:decimal">
+      <xs:minExclusive value="0"/>
+      <xs:maxInclusive value="999999.99"/>
+      <xs:fractionDigits value="2"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Валута -->
+  <xs:simpleType name="CurrencyType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="BGN"/>
+      <xs:enumeration value="EUR"/>
+      <xs:enumeration value="USD"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Процент (0-100) -->
+  <xs:simpleType name="PercentType">
+    <xs:restriction base="xs:decimal">
+      <xs:minInclusive value="0"/>
+      <xs:maxInclusive value="100"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Наличност -->
+  <xs:complexType name="StockType">
+    <xs:sequence>
+      <xs:element name="Quantity">
+        <xs:simpleType>
+          <xs:restriction base="xs:integer">
+            <xs:minInclusive value="0"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="Warehouse" type="xs:string" minOccurs="0"/>
+      <xs:element name="ReorderLevel" minOccurs="0">
+        <xs:simpleType>
+          <xs:restriction base="xs:integer">
+            <xs:minInclusive value="0"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+    </xs:sequence>
+    <xs:attribute name="status" type="pc:StockStatusType" use="required"/>
+  </xs:complexType>
+
+  <!-- Статус на наличност -->
+  <xs:simpleType name="StockStatusType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="InStock"/>
+      <xs:enumeration value="LowStock"/>
+      <xs:enumeration value="OutOfStock"/>
+      <xs:enumeration value="Discontinued"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Атрибути на продукта -->
+  <xs:complexType name="AttributesType">
+    <xs:sequence>
+      <xs:element name="Attribute" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:simpleContent>
+            <xs:extension base="xs:string">
+              <xs:attribute name="name" type="xs:string" use="required"/>
+              <xs:attribute name="unit" type="xs:string" use="optional"/>
+            </xs:extension>
+          </xs:simpleContent>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+</xs:schema>
+
+

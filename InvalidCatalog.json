@@ -1,0 +1,67 @@
+{
+  "version": "1.0",
+  "catalogInfo": {
+    "name": "Тестов каталог с грешки",
+    "createdDate": "невалидна-дата",
+    "lastUpdated": "2024-12-04T10:30:00Z"
+  },
+  "products": [
+    {
+      "sku": "invalid-sku",
+      "name": "AB",
+      "description": "Описание",
+      "category": "InvalidCategory",
+      "price": {
+        "amount": -50.00,
+        "currency": "JPY",
+        "discount": 150
+      },
+      "stock": {
+        "quantity": -10,
+        "status": "Unknown"
+      },
+      "tags": ["tag1", "tag2", "tag3", "tag4", "tag5", "tag6", "tag7", "tag8", "tag9", "tag10", "tag11"],
+      "active": "maybe",
+      "extraField": "не е позволено"
+    },
+    {
+      "sku": "EL-99999",
+      "category": "Electronics",
+      "price": {
+        "amount": 100.00
+      },
+      "stock": {
+        "quantity": 10,
+        "status": "InStock"
+      }
+    },
+    {
+      "sku": "BK-111111",
+      "name": "Тестова книга",
+      "category": "Books",
+      "price": {
+        "amount": 20.00
+      },
+      "stock": {
+        "quantity": 5,
+        "status": "InStock"
+      },
+      "tags": ["duplicate", "duplicate"]
+    },
+    {
+      "sku": "EXP-123456",
+      "name": "Скъп продукт извън диапазона",
+      "category": "Electronics",
+      "price": {
+        "amount": 9999999.99,
+        "currency": "BGN"
+      },
+      "stock": {
+        "quantity": 0,
+        "status": "OutOfStock"
+      }
+    }
+  ]
+}
+
+

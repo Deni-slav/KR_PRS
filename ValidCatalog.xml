@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ProductCatalog xmlns="http://example.com/productcatalog" 
+                xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                version="1.0">
+  
+  <CatalogInfo>
+    <Name>Основен продуктов каталог 2024</Name>
+    <CreatedDate>2024-01-15</CreatedDate>
+    <LastUpdated>2024-12-04T10:30:00</LastUpdated>
+  </CatalogInfo>
+  
+  <Products>
+    <!-- Продукт 1: Електроника -->
+    <Product active="true">
+      <SKU>EL-12345</SKU>
+      <Name>Безжични слушалки Premium</Name>
+      <Description>Висококачествени безжични слушалки с активно шумопотискане</Description>
+      <Category>Electronics</Category>
+      <Price currency="BGN" discount="10">199.99</Price>
+      <Stock status="InStock">
+        <Quantity>150</Quantity>
+        <Warehouse>София-Център</Warehouse>
+        <ReorderLevel>20</ReorderLevel>
+      </Stock>
+      <Attributes>
+        <Attribute name="Bluetooth версия">5.3</Attribute>
+        <Attribute name="Батерия" unit="часа">40</Attribute>
+        <Attribute name="Тегло" unit="грама">250</Attribute>
+      </Attributes>
+      <Tags>
+        <Tag>audio</Tag>
+        <Tag>wireless</Tag>
+        <Tag>premium</Tag>
+      </Tags>
+    </Product>
+    
+    <!-- Продукт 2: Облекло -->
+    <Product active="true">
+      <SKU>CLO-5678</SKU>
+      <Name>Зимно яке водоустойчиво</Name>
+      <Description>Топло зимно яке с мембрана за защита от вода и вятър</Description>
+      <Category>Clothing</Category>
+      <Price currency="EUR">89.50</Price>
+      <Stock status="LowStock">
+        <Quantity>12</Quantity>
+        <Warehouse>Пловдив</Warehouse>
+        <ReorderLevel>15</ReorderLevel>
+      </Stock>
+      <Attributes>
+        <Attribute name="Размер">XL</Attribute>
+        <Attribute name="Цвят">Черен</Attribute>
+        <Attribute name="Материал">Полиестер</Attribute>
+      </Attributes>
+      <Tags>
+        <Tag>winter</Tag>
+        <Tag>outdoor</Tag>
+      </Tags>
+    </Product>
+    
+    <!-- Продукт 3: Книги -->
+    <Product active="true">
+      <SKU>BK-999123</SKU>
+      <Name>Програмиране на C# - Пълен курс</Name>
+      <Description>Изчерпателен учебник по програмиране на C# за начинаещи и напреднали</Description>
+      <Category>Books</Category>
+      <Price currency="BGN">45.00</Price>
+      <Stock status="InStock">
+        <Quantity>89</Quantity>
+        <Warehouse>София-Изток</Warehouse>
+      </Stock>
+      <Attributes>
+        <Attribute name="Автор">Иван Петров</Attribute>
+        <Attribute name="Страници">650</Attribute>
+        <Attribute name="ISBN">978-3-16-148410-0</Attribute>
+        <Attribute name="Година">2024</Attribute>
+      </Attributes>
+    </Product>
+    
+    <!-- Продукт 4: Дом -->
+    <Product active="false">
+      <SKU>HOM-4321</SKU>
+      <Name>LED настолна лампа</Name>
+      <Category>Home</Category>
+      <Price currency="BGN" discount="25">35.99</Price>
+      <Stock status="Discontinued">
+        <Quantity>5</Quantity>
+      </Stock>
+    </Product>
+    
+    <!-- Продукт 5: Спорт -->
+    <Product>
+      <SKU>SPR-78901</SKU>
+      <Name>Йога постелка професионална</Name>
+      <Description>Противоплъзгаща се постелка за йога и фитнес упражнения</Description>
+      <Category>Sports</Category>
+      <Price currency="USD">29.99</Price>
+      <Stock status="InStock">
+        <Quantity>200</Quantity>
+        <Warehouse>Варна</Warehouse>
+        <ReorderLevel>30</ReorderLevel>
+      </Stock>
+      <Attributes>
+        <Attribute name="Дължина" unit="см">183</Attribute>
+        <Attribute name="Дебелина" unit="мм">6</Attribute>
+      </Attributes>
+      <Tags>
+        <Tag>yoga</Tag>
+        <Tag>fitness</Tag>
+        <Tag>eco-friendly</Tag>
+      </Tags>
+    </Product>
+  </Products>
+</ProductCatalog>
+
+

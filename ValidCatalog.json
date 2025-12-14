@@ -1,0 +1,118 @@
+{
+  "version": "1.0",
+  "catalogInfo": {
+    "name": "Основен продуктов каталог 2024",
+    "createdDate": "2024-01-15",
+    "lastUpdated": "2024-12-04T10:30:00Z"
+  },
+  "products": [
+    {
+      "sku": "EL-12345",
+      "name": "Безжични слушалки Premium",
+      "description": "Висококачествени безжични слушалки с активно шумопотискане",
+      "category": "Electronics",
+      "price": {
+        "amount": 199.99,
+        "currency": "BGN",
+        "discount": 10
+      },
+      "stock": {
+        "quantity": 150,
+        "status": "InStock",
+        "warehouse": "София-Център",
+        "reorderLevel": 20
+      },
+      "attributes": [
+        { "name": "Bluetooth версия", "value": "5.3" },
+        { "name": "Батерия", "value": 40, "unit": "часа" },
+        { "name": "Тегло", "value": 250, "unit": "грама" }
+      ],
+      "tags": ["audio", "wireless", "premium"],
+      "active": true
+    },
+    {
+      "sku": "CLO-5678",
+      "name": "Зимно яке водоустойчиво",
+      "description": "Топло зимно яке с мембрана за защита от вода и вятър",
+      "category": "Clothing",
+      "price": {
+        "amount": 89.50,
+        "currency": "EUR"
+      },
+      "stock": {
+        "quantity": 12,
+        "status": "LowStock",
+        "warehouse": "Пловдив",
+        "reorderLevel": 15
+      },
+      "attributes": [
+        { "name": "Размер", "value": "XL" },
+        { "name": "Цвят", "value": "Черен" },
+        { "name": "Материал", "value": "Полиестер" }
+      ],
+      "tags": ["winter", "outdoor"],
+      "active": true
+    },
+    {
+      "sku": "BK-999123",
+      "name": "Програмиране на C# - Пълен курс",
+      "description": "Изчерпателен учебник по програмиране на C# за начинаещи и напреднали",
+      "category": "Books",
+      "price": {
+        "amount": 45.00,
+        "currency": "BGN"
+      },
+      "stock": {
+        "quantity": 89,
+        "status": "InStock",
+        "warehouse": "София-Изток"
+      },
+      "attributes": [
+        { "name": "Автор", "value": "Иван Петров" },
+        { "name": "Страници", "value": 650 },
+        { "name": "ISBN", "value": "978-3-16-148410-0" },
+        { "name": "Година", "value": 2024 }
+      ],
+      "active": true
+    },
+    {
+      "sku": "HOM-4321",
+      "name": "LED настолна лампа",
+      "category": "Home",
+      "price": {
+        "amount": 35.99,
+        "currency": "BGN",
+        "discount": 25
+      },
+      "stock": {
+        "quantity": 5,
+        "status": "Discontinued"
+      },
+      "active": false
+    },
+    {
+      "sku": "SPR-78901",
+      "name": "Йога постелка професионална",
+      "description": "Противоплъзгаща се постелка за йога и фитнес упражнения",
+      "category": "Sports",
+      "price": {
+        "amount": 29.99,
+        "currency": "USD"
+      },
+      "stock": {
+        "quantity": 200,
+        "status": "InStock",
+        "warehouse": "Варна",
+        "reorderLevel": 30
+      },
+      "attributes": [
+        { "name": "Дължина", "value": 183, "unit": "см" },
+        { "name": "Дебелина", "value": 6, "unit": "мм" }
+      ],
+      "tags": ["yoga", "fitness", "eco-friendly"],
+      "active": true
+    }
+  ]
+}
+
+

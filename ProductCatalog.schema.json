@@ -1,0 +1,171 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/productcatalog.schema.json",
+  "title": "Product Catalog Schema",
+  "description": "Схема за валидация на продуктов каталог",
+  "type": "object",
+  "required": ["version", "catalogInfo", "products"],
+  "properties": {
+    "version": {
+      "type": "string",
+      "description": "Версия на каталога"
+    },
+    "catalogInfo": {
+      "$ref": "#/$defs/catalogInfo"
+    },
+    "products": {
+      "type": "array",
+      "description": "Списък с продукти",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/product"
+      }
+    }
+  },
+  "$defs": {
+    "catalogInfo": {
+      "type": "object",
+      "description": "Информация за каталога",
+      "required": ["name", "createdDate", "lastUpdated"],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "createdDate": {
+          "type": "string",
+          "format": "date"
+        },
+        "lastUpdated": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "product": {
+      "type": "object",
+      "description": "Продукт в каталога",
+      "required": ["sku", "name", "category", "price", "stock"],
+      "properties": {
+        "sku": {
+          "type": "string",
+          "description": "Уникален код на продукта",
+          "pattern": "^[A-Z]{2,3}-[0-9]{4,6}$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Име на продукта",
+          "minLength": 3,
+          "maxLength": 100
+        },
+        "description": {
+          "type": ["string", "null"],
+          "description": "Описание на продукта"
+        },
+        "category": {
+          "type": "string",
+          "description": "Категория на продукта",
+          "enum": ["Electronics", "Clothing", "Books", "Home", "Sports", "Food"]
+        },
+        "price": {
+          "$ref": "#/$defs/price"
+        },
+        "stock": {
+          "$ref": "#/$defs/stock"
+        },
+        "attributes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/attribute"
+          }
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 10,
+          "uniqueItems": true
+        },
+        "active": {
+          "type": "boolean",
+          "default": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "price": {
+      "type": "object",
+      "description": "Ценова информация",
+      "required": ["amount"],
+      "properties": {
+        "amount": {
+          "type": "number",
+          "description": "Стойност на цената",
+          "exclusiveMinimum": 0,
+          "maximum": 999999.99,
+          "multipleOf": 0.01
+        },
+        "currency": {
+          "type": "string",
+          "description": "Валута",
+          "enum": ["BGN", "EUR", "USD"],
+          "default": "BGN"
+        },
+        "discount": {
+          "type": "number",
+          "description": "Отстъпка в проценти",
+          "minimum": 0,
+          "maximum": 100
+        }
+      },
+      "additionalProperties": false
+    },
+    "stock": {
+      "type": "object",
+      "description": "Информация за наличност",
+      "required": ["quantity", "status"],
+      "properties": {
+        "quantity": {
+          "type": "integer",
+          "description": "Налично количество",
+          "minimum": 0
+        },
+        "status": {
+          "type": "string",
+          "description": "Статус на наличност",
+          "enum": ["InStock", "LowStock", "OutOfStock", "Discontinued"]
+        },
+        "warehouse": {
+          "type": ["string", "null"],
+          "description": "Склад"
+        },
+        "reorderLevel": {
+          "type": "integer",
+          "description": "Ниво за презареждане",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "attribute": {
+      "type": "object",
+      "description": "Атрибут на продукта",
+      "required": ["name", "value"],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "value": {
+          "type": ["string", "number", "boolean"]
+        },
+        "unit": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
+
+

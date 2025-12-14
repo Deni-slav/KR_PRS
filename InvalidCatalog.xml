@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Този файл съдържа множество грешки за демонстрация на валидацията -->
+<ProductCatalog xmlns="http://example.com/productcatalog" 
+                xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                version="1.0">
+  
+  <CatalogInfo>
+    <Name>Тестов каталог с грешки</Name>
+    <CreatedDate>невалидна-дата</CreatedDate> <!-- Грешка 1: Невалиден формат на дата -->
+    <LastUpdated>2024-12-04T10:30:00</LastUpdated>
+  </CatalogInfo>
+  
+  <Products>
+    <!-- Продукт с множество грешки -->
+    <Product active="maybe"> <!-- Грешка 2: Невалидна boolean стойност -->
+      <SKU>invalid-sku</SKU> <!-- Грешка 3: Не отговаря на pattern [A-Z]{2,3}-[0-9]{4,6} -->
+      <Name>AB</Name> <!-- Грешка 4: Твърде кратко име (minLength е 3) -->
+      <Description>Описание</Description>
+      <Category>InvalidCategory</Category> <!-- Грешка 5: Невалидна категория (не е в enumeration) -->
+      <Price currency="JPY" discount="150">-50.00</Price> <!-- Грешки 6,7,8: Невалидна валута, discount > 100, отрицателна цена -->
+      <Stock status="Unknown"> <!-- Грешка 9: Невалиден статус -->
+        <Quantity>-10</Quantity> <!-- Грешка 10: Отрицателно количество -->
+        <Warehouse>Склад</Warehouse>
+      </Stock>
+      <Tags>
+        <Tag>tag1</Tag>
+        <Tag>tag2</Tag>
+        <Tag>tag3</Tag>
+        <Tag>tag4</Tag>
+        <Tag>tag5</Tag>
+        <Tag>tag6</Tag>
+        <Tag>tag7</Tag>
+        <Tag>tag8</Tag>
+        <Tag>tag9</Tag>
+        <Tag>tag10</Tag>
+        <Tag>tag11</Tag> <!-- Грешка 11: Повече от 10 тагове -->
+      </Tags>
+    </Product>
+    
+    <!-- Продукт с липсващи задължителни полета -->
+    <Product>
+      <SKU>EL-99999</SKU>
+      <!-- Липсва Name --> <!-- Грешка 12: Липсващ задължителен елемент -->
+      <Category>Electronics</Category>
+      <Price>100.00</Price>
+      <Stock status="InStock">
+        <Quantity>10</Quantity>
+      </Stock>
+    </Product>
+    
+    <!-- Продукт с грешен ред на елементите -->
+    <Product>
+      <Category>Books</Category> <!-- Грешка 13: Грешен ред - Category преди SKU -->
+      <SKU>BK-111111</SKU>
+      <Name>Тестова книга</Name>
+      <Price>20.00</Price>
+      <Stock status="InStock">
+        <Quantity>5</Quantity>
+      </Stock>
+    </Product>
+    
+    <!-- Продукт с твърде висока цена -->
+    <Product>
+      <SKU>EXP-123456</SKU>
+      <Name>Скъп продукт извън диапазона</Name>
+      <Category>Electronics</Category>
+      <Price currency="BGN">9999999.99</Price> <!-- Грешка 14: Цена над maxInclusive (999999.99) -->
+      <Stock status="OutOfStock">
+        <Quantity>0</Quantity>
+      </Stock>
+    </Product>
+  </Products>
+</ProductCatalog>
+
+
